@@ -1,7 +1,11 @@
 import axios from 'axios'
 
+// ── Base URL: Vercel في الـ production، localhost في الـ development ──────────
+const BASE_URL = import.meta.env.VITE_API_URL || 
+  (import.meta.env.DEV ? 'http://localhost:3000/api' : 'https://muscback.vercel.app/api')
+
 const api = axios.create({
-  baseURL: 'http://localhost:3000/api',
+  baseURL: BASE_URL,
   headers: { 'Content-Type': 'application/json' },
 })
 
